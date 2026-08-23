@@ -696,7 +696,7 @@ export const PhonePeApp: React.FC<PhonePeAppProps> = ({
                           </div>
                         </div>
                         <div className="text-right font-mono text-[10px] bg-black/40 px-2 py-0.5 rounded">
-                          Rules: {lastResult.breakdown.rule_risk_score} | AI: {lastResult.breakdown.ai_risk_score}
+                          Rules: {lastResult.rule_score ?? lastResult.rule_result?.rule_score ?? 0} | AI: {lastResult.ai_risk_score ?? lastResult.ai_result?.ai_risk_score ?? 0}
                         </div>
                       </div>
                     )}
@@ -758,6 +758,10 @@ export const PhonePeApp: React.FC<PhonePeAppProps> = ({
                           const node = mobilePipelineNodes.find(n => n.id === selectedMobileNodeId);
                           if (!node) return null;
                           const NodeIcon = node.icon;
+                          const ruleFlags = lastResult?.rule_result?.rule_flags || (lastResult?.reasons?.filter(r => r.includes(':') || r.includes('FLAG') || r.includes('SPIKE')) ?? []);
+                          const ruleScore = lastResult?.rule_score ?? lastResult?.rule_result?.rule_score ?? 0;
+                          const aiScore = lastResult?.ai_risk_score ?? lastResult?.ai_result?.ai_risk_score ?? 0;
+                          
                           return (
                             <div>
                               <div className="flex items-center justify-between pb-1.5 border-b border-slate-700">
@@ -787,8 +791,8 @@ export const PhonePeApp: React.FC<PhonePeAppProps> = ({
                                 <div className="mt-2 pt-2 border-t border-slate-700/60 text-[10px] space-y-1">
                                   <div className="text-blue-300 font-bold">Triggered Rule Flags:</div>
                                   <div className="flex flex-wrap gap-1 mt-1">
-                                    {lastResult.triggered_rules.length > 0 ? (
-                                      lastResult.triggered_rules.map(rule => (
+                                    {ruleFlags.length > 0 ? (
+                                      ruleFlags.map(rule => (
                                         <span key={rule} className="bg-red-950 text-red-300 border border-red-800 px-1.5 py-0.5 rounded text-[8px] font-mono">
                                           {rule}
                                         </span>
@@ -804,7 +808,7 @@ export const PhonePeApp: React.FC<PhonePeAppProps> = ({
                                 <div className="mt-2 pt-2 border-t border-slate-700/60 text-[10px]">
                                   <div className="text-emerald-300 font-bold mb-1">Fused Formula:</div>
                                   <div className="font-mono text-[9px] bg-slate-900 p-1.5 rounded border border-slate-700 text-slate-300">
-                                    ({lastResult.breakdown.rule_risk_score} × 0.40) + ({lastResult.breakdown.ai_risk_score} × 0.60) = <strong className="text-white">{lastResult.risk_score} / 100</strong>
+                                    ({ruleScore} × 0.40) + ({aiScore} × 0.60) = <strong className="text-white">{lastResult.risk_score} / 100</strong>
                                   </div>
                                 </div>
                               )}
