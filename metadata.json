@@ -1,0 +1,6 @@
+{
+  "name": "TempPe Fraud Shield - Real-Time Payment & Agent Detection",
+  "description": "TempPe UPI payment replica integrated with real-time AI & Rule-based fraud detection pipeline using historical transaction datasets and n8n agent workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
